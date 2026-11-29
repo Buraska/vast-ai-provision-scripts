@@ -18,6 +18,7 @@ if [[ -z "${PYTHON_BIN:-}" ]]; then
   fi
 fi
 "$PYTHON_BIN" -m pip install -r requirements.txt
+"$PYTHON_BIN" -m pip install -U nvidia-vfx
 
 mkdir -p user/default
 
@@ -567,7 +568,6 @@ download_hf_file \
   dials/h3_motion.safetensors \
   ./models/loras/h3_motion.safetensors || echo '[provision] download failed: h3_motion.safetensors, continuing' >&2
 
-install_custom_node https://github.com/Carasibana/ComfyUI-H3-FaceRefine ComfyUI-H3-FaceRefine
 
 download_hf_file \
   MATLOWAI/H3-Dials \
