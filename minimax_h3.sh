@@ -5,7 +5,19 @@ cd /workspace/ComfyUI
 # Use the latest upstream ComfyUI master, rather than the base-image checkout.
 git fetch origin master
 git checkout --detach FETCH_HEAD
-python -m pip install -r requirements.txt
+if [[ -z "${PYTHON_BIN:-}" ]]; then
+  if [[ -x /venv/main/bin/python ]]; then
+    PYTHON_BIN=/venv/main/bin/python
+  elif command -v python3 >/dev/null 2>&1; then
+    PYTHON_BIN="$(command -v python3)"
+  elif command -v python >/dev/null 2>&1; then
+    PYTHON_BIN="$(command -v python)"
+  else
+    echo "Python interpreter not found (set PYTHON_BIN)." >&2
+    exit 127
+  fi
+fi
+"$PYTHON_BIN" -m pip install -r requirements.txt
 
 mkdir -p user/default
 
@@ -154,7 +166,7 @@ install_custom_node() {
     git clone --depth 1 "$repo" "$path"
   fi
   if [[ -f "$path/requirements.txt" ]]; then
-    python -m pip install -r "$path/requirements.txt"
+    "$PYTHON_BIN" -m pip install -r "$path/requirements.txt"
   fi
 }
 
@@ -165,7 +177,6 @@ install_custom_node https://github.com/ethanfel/ComfyUI-H3-Prompt-IDE.git ComfyU
 install_custom_node https://github.com/pixaroma/ComfyUI-Pixaroma.git ComfyUI-Pixaroma
 install_custom_node https://github.com/AHEKOT/ComfyUI_VNCCS_Utils.git ComfyUI_VNCCS_Utils
 install_custom_node https://github.com/matlowai/ComfyUI-Dials.git ComfyUI-Dials
-install_custom_node https://github.com/xm6018924/BSAI-ComfyUI-FaceRefine BSAI-ComfyUI-FaceRefine
 install_custom_node https://github.com/city96/ComfyUI-GGUF.git ComfyUI-GGUF
 install_custom_node https://github.com/kael558/ComfyUI-GGUF-FantasyTalking ComfyUI-GGUF-FantasyTalking
 install_custom_node https://github.com/badgids/ComfyUI-H3-ExactAudioLock ComfyUI-H3-ExactAudioLock
@@ -187,6 +198,11 @@ install_custom_node https://github.com/malkuthro/ComfyUI-Koolook.git koolook
 install_custom_node https://github.com/LordLocksley/ComfyUI-Lokken-VideoTools.git lokken-videotools
 install_custom_node https://github.com/Pikselkroken/ComfyUI-PixlStash.git pixlstash
 install_custom_node https://github.com/rgthree/rgthree-comfy.git rgthree-comfy
+install_custom_node https://github.com/yolain/ComfyUI-Easy-Use.git ComfyUI-Easy-Use
+install_custom_node https://github.com/ltdrdata/ComfyUI-Inspire-Pack.git ComfyUI-Inspire-Pack
+install_custom_node https://github.com/shootthesound/ComfyUI-Fizgig-H3-Still.git ComfyUI-Fizgig-H3-Still
+install_custom_node https://github.com/PlagueKind/ComfyUI-PlagueKind-Nodes.git ComfyUI-PlagueKind-Nodes
+install_custom_node https://github.com/1038lab/ComfyUI-RMBG.git ComfyUI-RMBG
 
 # The repository contains the NativeAudioLock node in a nested custom_nodes folder.
 # Keep the workflow repository outside custom_nodes, then install only the actual node.
@@ -293,6 +309,23 @@ download_hf_file() {
 }
 
 
+model_dir=./models/background_removal
+legacy_model_dir=./models/RMBG/BiRefNet-HR
+mkdir -p "$model_dir" ./models/RMBG
+for filename in birefnet.py BiRefNet_config.py BiRefNet-HR.safetensors config.json; do
+  if [[ ! -s "$model_dir/$filename" && -s "$legacy_model_dir/$filename" ]]; then
+    mv -- "$legacy_model_dir/$filename" "$model_dir/$filename"
+  fi
+done
+download_hf_file 1038lab/BiRefNet birefnet.py "$model_dir/birefnet.py"
+download_hf_file 1038lab/BiRefNet BiRefNet_config.py "$model_dir/BiRefNet_config.py"
+download_hf_file 1038lab/BiRefNet BiRefNet-HR.safetensors "$model_dir/BiRefNet-HR.safetensors"
+download_hf_file 1038lab/BiRefNet config.json "$model_dir/config.json"
+if [[ -d "$legacy_model_dir" && ! -L "$legacy_model_dir" ]]; then
+  rmdir "$legacy_model_dir"
+fi
+ln -sfn ../background_removal "$legacy_model_dir"
+ln -sfn ../background_removal ./models/RMBG/BiRefNet
 
 download_hf_file \
   Comfy-Org/MiniMax-H3 \
@@ -533,6 +566,20 @@ download_hf_file \
   MATLOWAI/H3-Dials \
   dials/h3_motion.safetensors \
   ./models/loras/h3_motion.safetensors || echo '[provision] download failed: h3_motion.safetensors, continuing' >&2
+
+install_custom_node https://github.com/Carasibana/ComfyUI-H3-FaceRefine ComfyUI-H3-FaceRefine
+
+download_hf_file \
+  MATLOWAI/H3-Dials \
+  dials/h3_motion.safetensors \
+  ./models/loras/h3_motion.safetensors || echo '[provision] download failed: h3_motion.safetensors, continuing' >&2
+
+download_hf_file \
+  Comfy-Org/MiniMax-H3 \
+  vae/minimax_h3_sol_vae_int8_convrot.safetensors \
+  ./models/diffusion_models/minimax_h3_sol_vae_int8_convrot.safetensors || echo '[provision] download failed: minimax_h3_sol_vae_int8_convrot.safetensors, continuing' >&2
+
+download_civitai_primary 3228867 ./models/loras || echo '[provision] download failed: Faster! Harder! Shake Harder! H3 Motion Booster(ANIME Edition Update) - V0.2, continuing' >&2 # Faster! Harder! Shake Harder! | H3 Motion Booster(ANIME Edition Update) - V0.2
 
 if [[ ! -s ./models/sams/sam_vit_b_01ec64.pth ]]; then
   curl --fail --location --retry 4 --retry-all-errors \
