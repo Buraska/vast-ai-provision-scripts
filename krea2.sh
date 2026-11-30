@@ -222,10 +222,10 @@ download_hf_file \
   krea2_identity_edit_v2.safetensors \
   ./ComfyUI/models/loras/krea2_identity_edit_v2.safetensors
 # Models Krea 2 and Qwen assets used by the saved identity-edit workflow.
-# download_hf_file \
-#   Comfy-Org/Krea-2 \
-#   diffusion_models/krea2_turbo_int8_convrot.safetensors \
-#   ./ComfyUI/models/diffusion_models/krea2_turbo_int8_convrot.safetensors
+download_hf_file \
+  Comfy-Org/Krea-2 \
+  diffusion_models/krea2_turbo_int8_convrot.safetensors \
+  ./ComfyUI/models/diffusion_models/krea2_turbo_int8_convrot.safetensors
 download_civitai_primary 3154408 ./ComfyUI/models/diffusion_models
 
 
