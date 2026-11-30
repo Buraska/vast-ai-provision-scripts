@@ -241,5 +241,14 @@ download_hf_file \
   vae/qwen_image_vae.safetensors \
   ./ComfyUI/models/vae/qwen_image_vae.safetensors
 
+download_civitai_primary 3476529 ./ComfyUI/models/diffusion_models || echo '[provision] download failed: [BSS] - DesireX - [Krea2] - X4_Amateur, continuing' >&2 # [BSS] - DesireX - [Krea2] - X4_Amateur
+
+download_civitai_primary 3474402 ./ComfyUI/models/diffusion_models || echo '[provision] download failed: SNOFS (Sex, Nudes, and Other Fun Stuff) Merged - Krea 2 Turbo v1.6, continuing' >&2 # SNOFS (Sex, Nudes, and Other Fun Stuff) Merged - Krea 2 Turbo v1.6
+
+
+download_civitai_primary 3066073 ./ComfyUI/models/loras || echo '[provision] download failed: Realistic Slider - (Krea-2) (Rank1 7mb) - v1.0, continuing' >&2 # Realistic Slider - (Krea-2) (Rank1 7mb) - v1.0
+
+download_civitai_primary 3125465 ./ComfyUI/models/loras || echo '[provision] download failed: PornMaster Krea2 Breasts Slider - V1, continuing' >&2 # PornMaster Krea2 Breasts Slider - V1
+
 
 printf 'Krea 2 assets are installed.\n'
