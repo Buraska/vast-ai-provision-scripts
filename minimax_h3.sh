@@ -574,12 +574,20 @@ download_hf_file \
   dials/h3_motion.safetensors \
   ./models/loras/h3_motion.safetensors || echo '[provision] download failed: h3_motion.safetensors, continuing' >&2
 
-download_hf_file \
-  Comfy-Org/MiniMax-H3 \
-  vae/minimax_h3_sol_vae_int8_convrot.safetensors \
-  ./models/diffusion_models/minimax_h3_sol_vae_int8_convrot.safetensors || echo '[provision] download failed: minimax_h3_sol_vae_int8_convrot.safetensors, continuing' >&2
 
 download_civitai_primary 3228867 ./models/loras || echo '[provision] download failed: Faster! Harder! Shake Harder! H3 Motion Booster(ANIME Edition Update) - V0.2, continuing' >&2 # Faster! Harder! Shake Harder! | H3 Motion Booster(ANIME Edition Update) - V0.2
+
+install_custom_node https://github.com/JerryZRic/comfyui-minimax-h3-latent comfyui-minimax-h3-latent
+
+install_custom_node https://github.com/JerryZRic/comfyui-minimax-h3-latent comfyui-minimax-h3-latent
+
+
+download_hf_file \
+  Comfy-Org/MiniMax-H3 \
+  vae/minimax_h3_video_vae_fp16.safetensors \
+  ./models/vae/minimax_h3_video_vae_fp16.safetensors || echo '[provision] download failed: minimax_h3_video_vae_fp16.safetensors, continuing' >&2
+
+
 
 if [[ ! -s ./models/sams/sam_vit_b_01ec64.pth ]]; then
   curl --fail --location --retry 4 --retry-all-errors \
