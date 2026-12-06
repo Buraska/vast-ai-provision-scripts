@@ -172,7 +172,12 @@ install_custom_node() {
 }
 
 install_custom_node https://github.com/kijai/ComfyUI-KJNodes.git ComfyUI-KJNodes
+install_custom_node https://github.com/kijai/ComfyUI-VideoColorGrading.git ComfyUI-VideoColorGrading
+install_custom_node https://github.com/kijai/ComfyUI-SolAttn_triton.git ComfyUI-SolAttn_triton
+install_custom_node https://github.com/catmaxzj/comfyui-mini-nodes.git comfyui-mini-nodes
 install_custom_node https://github.com/darksidewalker/ComfyUI-DaSiWa-Nodes.git ComfyUI-DaSiWa-Nodes
+install_custom_node https://github.com/NegativeMeta/comfyui-negative-meta-toolbox.git comfyui-negative-meta-toolbox
+install_custom_node https://github.com/xmarre/ComfyUI-Spectrum-MiniMax-H3.git ComfyUI-Spectrum-MiniMax-H3
 install_custom_node https://github.com/pythongosssss/ComfyUI-Custom-Scripts.git ComfyUI-Custom-Scripts
 install_custom_node https://github.com/ethanfel/ComfyUI-H3-Prompt-IDE.git ComfyUI-H3-Prompt-IDE
 install_custom_node https://github.com/pixaroma/ComfyUI-Pixaroma.git ComfyUI-Pixaroma
@@ -329,6 +334,11 @@ ln -sfn ../background_removal "$legacy_model_dir"
 ln -sfn ../background_removal ./models/RMBG/BiRefNet
 
 download_hf_file \
+  Kijai/VCG_comfy \
+  checkpoints/vcg_combined_fp16.safetensors \
+  ./models/checkpoints/vcg_combined_fp16.safetensors
+
+download_hf_file \
   Comfy-Org/MiniMax-H3 \
   vae/minimax_h3_audio_vae_fp32.safetensors \
   ./models/vae/minimax_h3_audio_vae_fp32.safetensors
@@ -354,20 +364,16 @@ download_hf_file \
 
 download_hf_file \
   LBH-123-AI/Minimax_h3_latent_Upscaler \
-  minimax_h3_latent_upscaler_3d_conv_v1/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors \
-  ./models/latent_upscale_models/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors
-download_hf_file \
-  LBH-123-AI/Minimax_h3_latent_Upscaler \
   minimax_h3_latent_upscaler_2d_conv_v1/minimax_h3_latent_upscaler_2d_conv_v1_fp16.safetensors \
   ./models/latent_upscale_models/minimax_h3_latent_upscaler_2d_conv_v1_fp16.safetensors
 
-download_civitai_primary 3303468 ./models/loras
-download_civitai_primary 3266628 ./models/loras
-download_civitai_primary 3354822 ./models/loras
+# download_civitai_primary 3303468 ./models/loras
+# download_civitai_primary 3266628 ./models/loras
+# download_civitai_primary 3354822 ./models/loras
 
 download_civitai_primary 3257589 ./models/loras
 download_civitai_primary 3283175 ./models/loras
-download_civitai_primary 3386948 ./models/loras # Anime
+# download_civitai_primary 3386948 ./models/loras # Anime
 download_civitai_primary 3408385 ./models/loras
 
 download_civitai_primary 3203205 ./models/loras
@@ -378,145 +384,109 @@ download_civitai_primary 3258590 ./models/loras
 download_civitai_primary 3429412 ./models/diffusion_models
 # Dials loras for ComfyUI-Dials custom node
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_arcane_sigils.safetensors \
-  ./models/loras/h3_arcane_sigils.safetensors || echo '[provision] download failed: h3_arcane_sigils, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_arcane_sigils.safetensors \
+#   ./models/loras/h3_arcane_sigils.safetensors || echo '[provision] download failed: h3_arcane_sigils, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_aura.safetensors \
-  ./models/loras/h3_aura.safetensors || echo '[provision] download failed: h3_aura, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_aura.safetensors \
+#   ./models/loras/h3_aura.safetensors || echo '[provision] download failed: h3_aura, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_blur_moving_edges_hook.safetensors \
-  ./models/loras/h3_blur_moving_edges_hook.safetensors || echo '[provision] download failed: h3_blur_moving_edges_hook, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_blur_moving_edges_hook.safetensors \
+#   ./models/loras/h3_blur_moving_edges_hook.safetensors || echo '[provision] download failed: h3_blur_moving_edges_hook, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_colour_drain.safetensors \
-  ./models/loras/h3_colour_drain.safetensors || echo '[provision] download failed: h3_colour_drain, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_colour_drain.safetensors \
+#   ./models/loras/h3_colour_drain.safetensors || echo '[provision] download failed: h3_colour_drain, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_dramatic_light.safetensors \
-  ./models/loras/h3_dramatic_light.safetensors || echo '[provision] download failed: h3_dramatic_light, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_dramatic_light.safetensors \
+#   ./models/loras/h3_dramatic_light.safetensors || echo '[provision] download failed: h3_dramatic_light, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_evil_cold.safetensors \
-  ./models/loras/h3_evil_cold.safetensors || echo '[provision] download failed: h3_evil_cold, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_evil_cold.safetensors \
+#   ./models/loras/h3_evil_cold.safetensors || echo '[provision] download failed: h3_evil_cold, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_evil_corrupted.safetensors \
-  ./models/loras/h3_evil_corrupted.safetensors || echo '[provision] download failed: h3_evil_corrupted, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_evil_corrupted.safetensors \
+#   ./models/loras/h3_evil_corrupted.safetensors || echo '[provision] download failed: h3_evil_corrupted, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_evil_creepy.safetensors \
-  ./models/loras/h3_evil_creepy.safetensors || echo '[provision] download failed: h3_evil_creepy, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_evil_creepy.safetensors \
+#   ./models/loras/h3_evil_creepy.safetensors || echo '[provision] download failed: h3_evil_creepy, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_evil_dread.safetensors \
-  ./models/loras/h3_evil_dread.safetensors || echo '[provision] download failed: h3_evil_dread, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_evil_dread.safetensors \
+#   ./models/loras/h3_evil_dread.safetensors || echo '[provision] download failed: h3_evil_dread, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_evil_impish.safetensors \
-  ./models/loras/h3_evil_impish.safetensors || echo '[provision] download failed: h3_evil_impish, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_evil_impish.safetensors \
+#   ./models/loras/h3_evil_impish.safetensors || echo '[provision] download failed: h3_evil_impish, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_evil_seductive.safetensors \
-  ./models/loras/h3_evil_seductive.safetensors || echo '[provision] download failed: h3_evil_seductive, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_evil_seductive.safetensors \
+#   ./models/loras/h3_evil_seductive.safetensors || echo '[provision] download failed: h3_evil_seductive, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_evil_sinister.safetensors \
-  ./models/loras/h3_evil_sinister.safetensors || echo '[provision] download failed: h3_evil_sinister, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_evil_sinister.safetensors \
+#   ./models/loras/h3_evil_sinister.safetensors || echo '[provision] download failed: h3_evil_sinister, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_evil_unhinged.safetensors \
-  ./models/loras/h3_evil_unhinged.safetensors || echo '[provision] download failed: h3_evil_unhinged, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_evil_unhinged.safetensors \
+#   ./models/loras/h3_evil_unhinged.safetensors || echo '[provision] download failed: h3_evil_unhinged, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_impact_frame.safetensors \
-  ./models/loras/h3_impact_frame.safetensors || echo '[provision] download failed: h3_impact_frame, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_impact_frame.safetensors \
+#   ./models/loras/h3_impact_frame.safetensors || echo '[provision] download failed: h3_impact_frame, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_ink_wash.safetensors \
-  ./models/loras/h3_ink_wash.safetensors || echo '[provision] download failed: h3_ink_wash, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_ink_wash.safetensors \
+#   ./models/loras/h3_ink_wash.safetensors || echo '[provision] download failed: h3_ink_wash, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_motion.safetensors \
-  ./models/loras/h3_motion.safetensors || echo '[provision] download failed: h3_motion, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_motion.safetensors \
+#   ./models/loras/h3_motion.safetensors || echo '[provision] download failed: h3_motion, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_motion_lora.safetensors \
-  ./models/loras/h3_motion_lora.safetensors || echo '[provision] download failed: h3_motion_lora, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_motion_lora.safetensors \
+#   ./models/loras/h3_motion_lora.safetensors || echo '[provision] download failed: h3_motion_lora, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_psychedelic.safetensors \
-  ./models/loras/h3_psychedelic.safetensors || echo '[provision] download failed: h3_psychedelic, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_space_warp.safetensors \
-  ./models/loras/h3_space_warp.safetensors || echo '[provision] download failed: h3_space_warp, continuing' >&2
+# download_hf_file \
+#   MATLOWAI/H3-Dials \
+#   dials/h3_space_warp.safetensors \
+#   ./models/loras/h3_space_warp.safetensors || echo '[provision] download failed: h3_space_warp, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_storm.safetensors \
-  ./models/loras/h3_storm.safetensors || echo '[provision] download failed: h3_storm, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_x_datamosh.safetensors \
-  ./models/loras/h3_x_datamosh.safetensors || echo '[provision] download failed: h3_x_datamosh, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_x_film_artifact.safetensors \
-  ./models/loras/h3_x_film_artifact.safetensors || echo '[provision] download failed: h3_x_film_artifact, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_x_memory_present.safetensors \
-  ./models/loras/h3_x_memory_present.safetensors || echo '[provision] download failed: h3_x_memory_present, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_x_oil_pixel.safetensors \
-  ./models/loras/h3_x_oil_pixel.safetensors || echo '[provision] download failed: h3_x_oil_pixel, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_x_order_entropy.safetensors \
-  ./models/loras/h3_x_order_entropy.safetensors || echo '[provision] download failed: h3_x_order_entropy, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_x_owl_octopus.safetensors \
-  ./models/loras/h3_x_owl_octopus.safetensors || echo '[provision] download failed: h3_x_owl_octopus, continuing' >&2
 
 download_hf_file \
   MATLOWAI/H3-Dials \
   dials/h3_x_silentfilm_cyberpunk.safetensors \
   ./models/loras/h3_x_silentfilm_cyberpunk.safetensors || echo '[provision] download failed: h3_x_silentfilm_cyberpunk, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_x_sinister_noview.safetensors \
-  ./models/loras/h3_x_sinister_noview.safetensors || echo '[provision] download failed: h3_x_sinister_noview, continuing' >&2
 
 download_hf_file \
   MATLOWAI/H3-Dials \
@@ -528,10 +498,10 @@ download_hf_file \
   dials/h3_x_vhs.safetensors \
   ./models/loras/h3_x_vhs.safetensors || echo '[provision] download failed: h3_x_vhs, continuing' >&2
 
-download_hf_file \
-  Comfy-Org/MiniMax-H3 \
-  vae/minimax_h3_video_vae_int8_convrot.safetensors   \
-  ./models/vae/minimax_h3_video_vae_int8_convrot.safetensors   || echo '[provision] download failed: minimax_h3_video_vae_int8.safetensors , continuing' >&2
+# download_hf_file \
+#   Comfy-Org/MiniMax-H3 \
+#   vae/minimax_h3_video_vae_int8_convrot.safetensors   \
+#   ./models/vae/minimax_h3_video_vae_int8_convrot.safetensors   || echo '[provision] download failed: minimax_h3_video_vae_int8.safetensors , continuing' >&2
 
 download_civitai_primary 3421124 ./models/loras || echo '[provision] download failed: [MMH3] Realism Slider - v1.0, continuing' >&2 # [MMH3] Realism Slider - v1.0
 
@@ -543,15 +513,11 @@ if [[ ! -s "$h3_model_file" && -s "$h3_misplaced_model" ]]; then
   mv -- "$h3_misplaced_model" "$h3_model_file"
 fi
 
-download_hf_file \
-  Comfy-Org/MiniMax-H3 \
-  diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors \
-  ./models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors || echo '[provision] download failed: minimax_h3_fl2va_pruned_int8_convrot.safetensors, continuing' >&2
+# download_hf_file \
+#   Comfy-Org/MiniMax-H3 \
+#   diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors \
+#   ./models/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors || echo '[provision] download failed: minimax_h3_fl2va_pruned_int8_convrot.safetensors, continuing' >&2
 
-download_hf_file \
-  Comfy-Org/MiniMax-H3 \
-  loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors \
-  ./models/loras/H3/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors || echo '[provision] download failed: minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors, continuing' >&2
 
 download_hf_file \
   Bingsu/adetailer \
@@ -563,10 +529,6 @@ download_hf_file \
   person_yolov8m-seg.pt \
   ./models/ultralytics/segm/person_yolov8m-seg.pt || echo '[provision] download failed: person_yolov8m-seg.pt, continuing' >&2
 
-download_hf_file \
-  MATLOWAI/H3-Dials \
-  dials/h3_motion.safetensors \
-  ./models/loras/h3_motion.safetensors || echo '[provision] download failed: h3_motion.safetensors, continuing' >&2
 
 
 download_hf_file \
@@ -582,10 +544,11 @@ install_custom_node https://github.com/JerryZRic/comfyui-minimax-h3-latent comfy
 install_custom_node https://github.com/JerryZRic/comfyui-minimax-h3-latent comfyui-minimax-h3-latent
 
 
-download_hf_file \
-  Comfy-Org/MiniMax-H3 \
-  vae/minimax_h3_video_vae_fp16.safetensors \
-  ./models/vae/minimax_h3_video_vae_fp16.safetensors || echo '[provision] download failed: minimax_h3_video_vae_fp16.safetensors, continuing' >&2
+
+
+hf download Comfy-Org/MiniMax-H3 vae/minimax_h3_sol_vae_int8_convrot.safetensors --local-dir ./models/vae || echo '[provision] download failed: minimax_h3_sol_vae_int8_convrot.safetensors, continuing' >&2
+
+download_civitai_primary 3483325 ./models/loras || echo '[provision] download failed: H3 - LTX 2.3 - LTX2 better NSFW motion - Sulphur 3-10Eros V1.0, continuing' >&2 # H3 - LTX 2.3 - LTX2 better NSFW motion - Sulphur 3-10Eros V1.0
 
 
 
