@@ -209,8 +209,8 @@ mkdir -p \
 
 
 # Krea 2 LoRAs selected in earlier provisioning sessions; pin exact Civitai versions.
-download_civitai_primary 3409322 ./ComfyUI/models/loras # General Edit V2 primary file
-hf download conradlocke/krea2-identity-edit krea2_identity_edit_v2.safetensors --local-dir ./ComfyUI/models/loras # Identity Edit v1.2
+# download_civitai_primary 3409322 ./ComfyUI/models/loras # General Edit V2 primary file
+# hf download conradlocke/krea2-identity-edit krea2_identity_edit_v2.safetensors --local-dir ./ComfyUI/models/loras # Identity Edit v1.2
 download_civitai_primary 3071760 ./ComfyUI/models/loras # NSFW LoRA
 download_civitai_primary 3168308 ./ComfyUI/models/loras # Mrpopo anime art
 download_civitai_primary 3409158 ./ComfyUI/models/loras # IntoRealism
@@ -222,10 +222,10 @@ download_hf_file \
   krea2_identity_edit_v2.safetensors \
   ./ComfyUI/models/loras/krea2_identity_edit_v2.safetensors
 # Models Krea 2 and Qwen assets used by the saved identity-edit workflow.
-download_hf_file \
-  Comfy-Org/Krea-2 \
-  diffusion_models/krea2_turbo_int8_convrot.safetensors \
-  ./ComfyUI/models/diffusion_models/krea2_turbo_int8_convrot.safetensors
+# download_hf_file \
+#   Comfy-Org/Krea-2 \
+#   diffusion_models/krea2_turbo_int8_convrot.safetensors \
+#   ./ComfyUI/models/diffusion_models/krea2_turbo_int8_convrot.safetensors
 download_civitai_primary 3154408 ./ComfyUI/models/diffusion_models
 
 
@@ -241,14 +241,31 @@ download_hf_file \
   vae/qwen_image_vae.safetensors \
   ./ComfyUI/models/vae/qwen_image_vae.safetensors
 
-download_civitai_primary 3476529 ./ComfyUI/models/diffusion_models || echo '[provision] download failed: [BSS] - DesireX - [Krea2] - X4_Amateur, continuing' >&2 # [BSS] - DesireX - [Krea2] - X4_Amateur
+# download_civitai_primary 3476529 ./ComfyUI/models/diffusion_models || echo '[provision] download failed: [BSS] - DesireX - [Krea2] - X4_Amateur, continuing' >&2 # [BSS] - DesireX - [Krea2] - X4_Amateur
 
-download_civitai_primary 3474402 ./ComfyUI/models/diffusion_models || echo '[provision] download failed: SNOFS (Sex, Nudes, and Other Fun Stuff) Merged - Krea 2 Turbo v1.6, continuing' >&2 # SNOFS (Sex, Nudes, and Other Fun Stuff) Merged - Krea 2 Turbo v1.6
+# download_civitai_primary 3474402 ./ComfyUI/models/diffusion_models || echo '[provision] download failed: SNOFS (Sex, Nudes, and Other Fun Stuff) Merged - Krea 2 Turbo v1.6, continuing' >&2 # SNOFS (Sex, Nudes, and Other Fun Stuff) Merged - Krea 2 Turbo v1.6
 
 
 download_civitai_primary 3066073 ./ComfyUI/models/loras || echo '[provision] download failed: Realistic Slider - (Krea-2) (Rank1 7mb) - v1.0, continuing' >&2 # Realistic Slider - (Krea-2) (Rank1 7mb) - v1.0
 
 download_civitai_primary 3125465 ./ComfyUI/models/loras || echo '[provision] download failed: PornMaster Krea2 Breasts Slider - V1, continuing' >&2 # PornMaster Krea2 Breasts Slider - V1
+
+download_civitai_primary 3446779 ./ComfyUI/models/loras || echo '[provision] download failed: SNOFS (Sex, Nudes, Other Fun Stuff) - Krea 2 v1.6, continuing' >&2 # SNOFS (Sex, Nudes, Other Fun Stuff) - Krea 2 v1.6
+
+download_civitai_primary 3489542 ./ComfyUI/models/loras || echo '[provision] download failed: Mandy s bikini (GTA 6 / Grand Theft Auto VI) - v1.0, continuing' >&2 # Mandy's bikini  (GTA 6 / Grand Theft Auto VI) - v1.0
+
+download_civitai_primary 3075606 ./ComfyUI/models/loras || echo '[provision] download failed: Mandy s bikini (GTA 6 / Grand Theft Auto VI) - v1.0, continuing' >&2 # Mandy's bikini  (GTA 6 / Grand Theft Auto VI) - v1.0
+
+download_civitai_primary 3077110 ./ComfyUI/models/loras || echo '[provision] download failed: Mandy s bikini (GTA 6 / Grand Theft Auto VI) - v1.0, continuing' >&2 # Mandy's bikini  (GTA 6 / Grand Theft Auto VI) - v1.0
+
+
+# download_civitai_primary 3112728 ./ComfyUI/models/diffusion_models || echo '[provision] download failed: Mandy s bikini (GTA 6 / Grand Theft Auto VI) - v1.0, continuing' >&2 # Mandy's bikini  (GTA 6 / Grand Theft Auto VI) - v1.0
+
+# download_civitai_primary 3112728 ./ComfyUI/models/diffusion_models || echo '[provision] download failed: LUSTIFY! [NSFW checkpoint] - v10 (Krea 2), continuing' >&2 # LUSTIFY! [NSFW checkpoint] - v10 (Krea 2)
+
+download_civitai_primary 3489508 ./ComfyUI/models/loras || echo '[provision] download failed: Krea 2 Mandy VI Fan-Inspired Character LoRA - v1.0, continuing' >&2 # Krea 2 Mandy VI | Fan-Inspired Character LoRA - v1.0
+
+download_civitai_primary 3489158 ./ComfyUI/models/loras || echo '[provision] download failed: Mandy s Bikini (GTA VI) - v1.0, continuing' >&2 # Mandy's Bikini (GTA VI) - v1.0
 
 
 printf 'Krea 2 assets are installed.\n'
