@@ -116,10 +116,35 @@ download_civitai_primary() {
     printf 'Invalid primary file metadata for Civitai version %s\n' "$version_id" >&2
     return 1
   fi
+  # Match Model Manager's names for generic Civitai filenames.
+  local source_filename="$filename"
+  filename="$(python3 -c '
+import json, posixpath, re, sys
+v = json.load(sys.stdin)
+f = next(f for f in v["files"] if f.get("primary"))
+name = f["name"]
+stem, ext = posixpath.splitext(name)
+if re.fullmatch(r"(?:checkpoint|model|lora)(?:[ _-]+(?:\d+|diffusion|model))*", stem, re.I):
+    model = (v.get("model") or {}).get("name")
+    if not model:
+        sys.exit("Missing Civitai model name")
+    parts = []
+    for value in (model, v.get("name") or "", (f.get("metadata") or {}).get("fp", "").upper()):
+        value = re.sub(r"[^\w.-]+", "_", str(value)).strip("._-")[:60]
+        if value and value.lower() not in {p.lower() for p in parts}:
+            parts.append(value)
+    name = "_".join(parts + [str(f["id"])]) + ext
+print(name)
+' <<< "$version_json")" || return 1
+
 
   mkdir -p -- "$output_dir"
   target="$output_dir/$filename"
   part_file="$target.part"
+  if [[ "$source_filename" != "$filename" && ! -e "$target" && -f "$output_dir/$source_filename" ]] &&
+     printf '%s  %s\n' "$expected_sha" "$output_dir/$source_filename" | sha256sum --check --status; then
+    mv -- "$output_dir/$source_filename" "$target"
+  fi
 
   if [[ -f "$target" ]] &&
      printf '%s  %s\n' "$expected_sha" "$target" | sha256sum --check --status; then
@@ -213,7 +238,7 @@ mkdir -p \
 # hf download conradlocke/krea2-identity-edit krea2_identity_edit_v2.safetensors --local-dir ./ComfyUI/models/loras # Identity Edit v1.2
 download_civitai_primary 3071760 ./ComfyUI/models/loras # NSFW LoRA
 download_civitai_primary 3168308 ./ComfyUI/models/loras # Mrpopo anime art
-download_civitai_primary 3409158 ./ComfyUI/models/loras # IntoRealism
+download_civitai_primary 3409158 ./ComfyUI/models/diffusion_models # IntoRealism checkpoint
 download_civitai_primary 3065628 ./ComfyUI/models/loras # Realism Enhancer
 download_civitai_primary 3387132 ./ComfyUI/models/loras # Genderbent Draco
 download_civitai_primary 3387608 ./ComfyUI/models/loras # Draconia Malfoid
