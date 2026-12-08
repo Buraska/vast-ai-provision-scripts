@@ -143,13 +143,17 @@ print(name)
   part_file="$target.part"
   if [[ "$source_filename" != "$filename" && ! -e "$target" && -f "$output_dir/$source_filename" ]] &&
      printf '%s  %s\n' "$expected_sha" "$output_dir/$source_filename" | sha256sum --check --status; then
-    mv -- "$output_dir/$source_filename" "$target"
+    ln -- "$output_dir/$source_filename" "$target"
   fi
 
   if [[ -f "$target" ]] &&
      printf '%s  %s\n' "$expected_sha" "$target" | sha256sum --check --status; then
     printf 'Already verified: %s\n' "$target"
     return 0
+  fi
+  if [[ -e "$target" ]]; then
+    printf 'Refusing to overwrite an existing file with a different checksum: %s\n' "$target" >&2
+    return 1
   fi
 
   if [[ -f "$part_file" ]]; then
