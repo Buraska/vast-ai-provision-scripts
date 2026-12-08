@@ -1,6 +1,7 @@
 #!/bin/bash
 
 set -euo pipefail
+export CIVITAI_BASE_URL=https://civitai.red
 cd /workspace/ComfyUI
 
 mkdir -p user/default

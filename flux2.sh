@@ -13,6 +13,7 @@ EOF
 
 : "${HF_TOKEN:?Set HF_TOKEN in the environment before provisioning}"
 : "${CIVITAI_TOKEN:?Set CIVITAI_TOKEN in the environment before provisioning}"
+export CIVITAI_BASE_URL=https://civitai.red
 
 mkdir -p ./models/diffusion_models/flux2 ./models/text_encoders ./models/vae ./models/upscale_models ./models/loras
 

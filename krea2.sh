@@ -29,6 +29,7 @@ for binary in hf civitai curl jq sha256sum stat unzip; do
 done
 
 : "${CIVITAI_TOKEN:?Set CIVITAI_TOKEN before running this provisioner}"
+export CIVITAI_BASE_URL=https://civitai.red
 
 if [[ -n "${HF_TOKEN:-}" ]]; then
   hf auth login --token "$HF_TOKEN"
@@ -99,7 +100,7 @@ download_civitai_primary() {
   local file_id filename expected_sha expected_size
   local target part_file part_size actual_size attempt curl_ok=0
 
-  version_json="$(civitai model-versions get "$version_id" --json)"
+  version_json="$(CIVITAI_BASE_URL=https://civitai.red civitai model-versions get "$version_id" --json)"
   file_info="$(jq -er '
     [.files[] | select(.primary == true)]
     | if length != 1 then error("expected exactly one primary file")
@@ -116,35 +117,11 @@ download_civitai_primary() {
     printf 'Invalid primary file metadata for Civitai version %s\n' "$version_id" >&2
     return 1
   fi
-  # Match Model Manager's names for generic Civitai filenames.
-  local source_filename="$filename"
-  filename="$(python3 -c '
-import json, posixpath, re, sys
-v = json.load(sys.stdin)
-f = next(f for f in v["files"] if f.get("primary"))
-name = f["name"]
-stem, ext = posixpath.splitext(name)
-if re.fullmatch(r"(?:checkpoint|model|lora)(?:[ _-]+(?:\d+|diffusion|model))*", stem, re.I):
-    model = (v.get("model") or {}).get("name")
-    if not model:
-        sys.exit("Missing Civitai model name")
-    parts = []
-    for value in (model, v.get("name") or "", (f.get("metadata") or {}).get("fp", "").upper()):
-        value = re.sub(r"[^\w.-]+", "_", str(value)).strip("._-")[:60]
-        if value and value.lower() not in {p.lower() for p in parts}:
-            parts.append(value)
-    name = "_".join(parts + [str(f["id"])]) + ext
-print(name)
-' <<< "$version_json")" || return 1
 
 
   mkdir -p -- "$output_dir"
   target="$output_dir/$filename"
   part_file="$target.part"
-  if [[ "$source_filename" != "$filename" && ! -e "$target" && -f "$output_dir/$source_filename" ]] &&
-     printf '%s  %s\n' "$expected_sha" "$output_dir/$source_filename" | sha256sum --check --status; then
-    ln -- "$output_dir/$source_filename" "$target"
-  fi
 
   if [[ -f "$target" ]] &&
      printf '%s  %s\n' "$expected_sha" "$target" | sha256sum --check --status; then
@@ -177,7 +154,7 @@ print(name)
       --connect-timeout 30 \
       --output "$part_file" --progress-bar \
       --config <(printf 'header = "Authorization: Bearer %s"\n' "$CIVITAI_TOKEN") \
-      "https://civitai.com/api/download/models/${version_id}?fileId=${file_id}"; then
+      "https://civitai.red/api/download/models/${version_id}?fileId=${file_id}"; then
       curl_ok=1
       break
     fi
