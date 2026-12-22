@@ -554,6 +554,7 @@ install_custom_node https://github.com/JerryZRic/comfyui-minimax-h3-latent comfy
 hf download Comfy-Org/MiniMax-H3 vae/minimax_h3_sol_vae_int8_convrot.safetensors --local-dir ./models/vae || echo '[provision] download failed: minimax_h3_sol_vae_int8_convrot.safetensors, continuing' >&2
 
 download_civitai_primary 3483325 ./models/loras || echo '[provision] download failed: H3 - LTX 2.3 - LTX2 better NSFW motion - Sulphur 3-10Eros V1.0, continuing' >&2 # H3 - LTX 2.3 - LTX2 better NSFW motion - Sulphur 3-10Eros V1.0
+download_civitai_primary 3525483 ./models/loras/H3 || echo '[provision] download failed: Anal MiniMax v2.0 (may require Early Access), continuing' >&2
 
 
 
